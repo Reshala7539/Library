@@ -1,0 +1,106 @@
+﻿<Window x:Class="Library.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="450"
+        Width="800"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextForeground}">
+
+    <Window.Resources>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource HeaderBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForeground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10"
+          Background="{DynamicResource WindowBackground}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+
+            <Label Content="По названию:" Foreground="{DynamicResource TextForeground}"/>
+            <TextBox x:Name="nameFilter"
+                     Width="150" Margin="5"
+                     Background="{DynamicResource ControlBackground}"
+                     Foreground="{DynamicResource TextForeground}"
+                     BorderBrush="{DynamicResource BorderBrush}"/>
+
+            <Label Content="По автору:" Foreground="{DynamicResource TextForeground}"/>
+            <TextBox x:Name="authorFilter"
+                     Width="150" Margin="5"
+                     Background="{DynamicResource ControlBackground}"
+                     Foreground="{DynamicResource TextForeground}"
+                     BorderBrush="{DynamicResource BorderBrush}"/>
+
+            <Label Content="По году:" Foreground="{DynamicResource TextForeground}"/>
+            <TextBox x:Name="yearFilter"
+                     Width="100" Margin="5"
+                     Background="{DynamicResource ControlBackground}"
+                     Foreground="{DynamicResource TextForeground}"
+                     BorderBrush="{DynamicResource BorderBrush}"/>
+
+            <Label Content="По статусу:" Foreground="{DynamicResource TextForeground}"/>
+            <ComboBox x:Name="statusFilter"
+              Width="150" Margin="5"
+              Background="{DynamicResource ControlBackground}"
+              BorderBrush="{DynamicResource BorderBrush}"
+              DisplayMemberPath="Name" 
+              SelectedValuePath="Id" />
+
+
+                <Button Content="Фильтровать"
+                    Margin="5"
+                    Background="{DynamicResource ButtonBackground}"
+                    Foreground="{DynamicResource ButtonForeground}"
+                    Click="FilterButton_Click"/>
+
+            <Button Content="Сменить тему"
+                    Margin="5"
+                    Background="{DynamicResource ButtonBackground}"
+                    Foreground="{DynamicResource ButtonForeground}"
+                    Click="ChangeTheme_Click"/>
+
+        </StackPanel>
+
+        <DataGrid x:Name="booksGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  MouseDoubleClick="booksGrid_MouseDoubleClick"
+                  Background="{DynamicResource ControlBackground}"
+                  Foreground="{DynamicResource TextForeground}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  AlternatingRowBackground="{DynamicResource AlternatingRow}"
+                  RowBackground="{DynamicResource ControlBackground}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Authors.Name}" Width="150"/>
+                <DataGridTextColumn Header="Год издания" Binding="{Binding Publicated.Year}" Width="100"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genres.Name}" Width="150"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Statuses.Name}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Content="Добавить книгу"
+                Grid.Row="2"
+                HorizontalAlignment="Right"
+                Margin="0,10,0,0"
+                Background="{DynamicResource ButtonBackground}"
+                Foreground="{DynamicResource ButtonForeground}"
+                Click="AddButton_Click"/>
+    </Grid>
+</Window>
